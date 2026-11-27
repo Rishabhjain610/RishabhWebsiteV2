@@ -14,7 +14,8 @@ export type BuiltInAnimation =
   | "circle-top-right"
   | "circle-bottom-left"
   | "circle-bottom-right"
-  | "splitreveal-horizontal";
+  | "splitreveal-horizontal"
+  | "chevron-wipe-right";
 
 export type GifAnimation = {
   type: "gif";
@@ -135,6 +136,29 @@ export default function ThemeToggle({
       await transition.finished.finally(() => {
         styleEl?.remove();
       });
+      return;
+    }
+
+    if (animation === "chevron-wipe-right") {
+      const transition = document.startViewTransition(() => {
+        applyTheme();
+      });
+
+      await transition.ready;
+
+      document.documentElement.animate(
+        {
+          clipPath: [
+            "polygon(0% 0%, 0% 0%, 0% 50%, 0% 100%, 0% 100%)",
+            "polygon(0% 0%, 125% 0%, 150% 50%, 125% 100%, 0% 100%)",
+          ],
+        },
+        {
+          duration: durationMs,
+          easing: "ease-in-out",
+          pseudoElement: "::view-transition-new(root)",
+        }
+      );
       return;
     }
 

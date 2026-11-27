@@ -139,10 +139,10 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Theme Toggle Button with Split Reveal Horizontal View Transition */}
+            {/* Theme Toggle Button with Chevron Wipe Right View Transition */}
             <ThemeToggle
               LightTheme="light"
-              animation="splitreveal-horizontal"
+              animation="chevron-wipe-right"
               duration="1s"
             />
 
