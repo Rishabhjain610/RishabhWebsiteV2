@@ -10,6 +10,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Space_Grotesk } from "next/font/google";
 import { headers } from "next/headers";
 import LoadingScreen from "./components/LoadingScreen";
+import SmoothFollower from "./components/SmoothFollower";
 
 import FaviconManager from "./components/FaviconManager";
 
@@ -481,6 +482,7 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           <FaviconManager />
+          <SmoothFollower />
           <Links />
           <GoogleAnalytics gaId={GA_ID} />
           <Navbar />

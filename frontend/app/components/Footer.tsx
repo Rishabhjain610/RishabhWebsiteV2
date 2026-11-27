@@ -1,13 +1,10 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import { useTheme } from "next-themes";
 import { IoLogoGithub, IoLogoLinkedin, IoLogoInstagram } from "react-icons/io5";
 
 const Footer = () => {
   const [mounted, setMounted] = React.useState(false);
-  const { resolvedTheme } = useTheme();
-  const dark = mounted && resolvedTheme === "dark";
   const currentYear = new Date().getFullYear();
   const ACCENT = "#4A90E2";
 
@@ -28,7 +25,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="w-full py-12 px-6 md:px-12 lg:px-20 bg-[#F4F4F4] dark:bg-[#121212] transition-colors duration-300 border-t border-[#E0E0E0] dark:border-white/[0.08]">
+    <footer className="w-full py-12 px-6 md:px-12 lg:px-20 bg-bg-page transition-colors duration-300 border-t border-border-subtle dark:border-white/[0.08]">
       <div className="max-w-6xl mx-auto flex flex-col items-center relative z-10">
         <style>{`
           @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
@@ -67,10 +64,7 @@ const Footer = () => {
               rel="noopener noreferrer"
               whileHover={{ y: -3, scale: 1.1 }}
               whileTap={{ scale: 0.95 }}
-              className="text-[#555] dark:text-[#E0E0E0]/60 hover:text-[#4A90E2] dark:hover:text-[#4A90E2] transition-all duration-300"
-              style={{
-                color: dark ? "#E0E0E0" : "#888"
-              }}
+              className="text-text-muted dark:text-text-primary/60 hover:text-accent-primary transition-all duration-300"
             >
               <s.Icon size={24} />
             </motion.a>
@@ -97,18 +91,16 @@ const Footer = () => {
           viewport={vp}
           className="flex flex-col md:flex-row items-center justify-between w-full gap-4 text-center md:text-left"
         >
-          <p className="text-xs font-spaceGrotesk text-[#888] dark:text-[#E0E0E0]/40 font-medium"
-            style={{ color: dark ? "rgba(224, 224, 224, 0.4)" : "#666" }}>
+          <p className="text-xs font-spaceGrotesk text-text-muted dark:text-text-primary/40 font-medium">
             © {mounted ? currentYear : "2026"} Rishabh Jain. All rights
             reserved.
           </p>
 
-          <div className="text-sm font-spaceGrotesk font-medium text-[#555] dark:text-[#E0E0E0]/60 flex items-center gap-1.5 justify-center md:justify-end"
-            style={{ color: dark ? "rgba(224, 224, 224, 0.6)" : "#666" }}>
+          <div className="text-sm font-spaceGrotesk font-medium text-text-secondary dark:text-text-primary/60 flex items-center gap-1.5 justify-center md:justify-end">
             Designed & Built with{" "}
             <span className="text-red-500 animate-pulse inline-block">❤️</span>{" "}
             by{" "}
-            <span className="text-[#4A90E2] font-semibold">Rishabh Jain</span>
+            <span className="text-accent-primary font-semibold">Rishabh Jain</span>
           </div>
         </motion.div>
       </div>

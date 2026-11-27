@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "../../lib/utils";
 import { useTheme } from "next-themes";
-import { HiSun, HiMoon } from "react-icons/hi";
+import ThemeToggle from "./ThemeToggle";
 import {
   IoHomeOutline,
   IoPerson,
@@ -20,7 +20,7 @@ import {
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
-  const { resolvedTheme, setTheme } = useTheme();
+  const { resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
@@ -71,7 +71,7 @@ const Navbar = () => {
     return activeSection === href.replace("#", "");
   };
 
-  const currentTheme = mounted ? resolvedTheme : "light";
+  const currentTheme = mounted ? resolvedTheme : "dark";
   const logoSrc = currentTheme === "dark" ? "/LogoDark.png" : "/LogoLight.png";
 
   const navLinks = [
@@ -139,35 +139,8 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Theme Toggle Button with Smooth Transition */}
-            <button
-              suppressHydrationWarning
-              aria-label="Toggle theme"
-              onClick={() =>
-                setTheme(currentTheme === "dark" ? "light" : "dark")
-              }
-              className={cn(
-                "rounded-full p-2 transition-all duration-500 ease-in-out flex-shrink-0",
-                "text-[#2E2E2E] dark:text-[#E0E0E0]",
-                "hover:bg-[#4A90E2]/15 hover:text-[#4A90E2] hover:scale-110",
-                "border border-transparent hover:border-[#4A90E2]/40 hover:shadow-md hover:shadow-[#4A90E2]/10",
-                "w-10 h-10 flex items-center justify-center",
-              )}
-            >
-              <div className="relative w-[18px] h-[18px] flex items-center justify-center">
-                {currentTheme === "dark" ? (
-                  <HiSun
-                    size={18}
-                    className="absolute transition-all duration-500 ease-in-out rotate-0 opacity-100"
-                  />
-                ) : (
-                  <HiMoon
-                    size={18}
-                    className="absolute transition-all duration-500 ease-in-out opacity-100"
-                  />
-                )}
-              </div>
-            </button>
+            {/* Theme Toggle Button with Circular Ripple View Transition */}
+            <ThemeToggle />
 
             <div className="flex lg:hidden">
               <button

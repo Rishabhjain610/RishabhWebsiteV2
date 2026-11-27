@@ -74,7 +74,7 @@ const About = () => {
     <section
       id="about"
       className="w-full px-6 md:px-12 lg:px-20 py-24
-                 bg-[#F4F4F4] dark:bg-[#121212]
+                 bg-bg-page
                  transition-colors duration-300 relative overflow-hidden"
     >
       <div className="max-w-6xl mx-auto relative z-10">
@@ -95,7 +95,7 @@ const About = () => {
             👋 Who I am
           </span>
 
-          <h2 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-[#1A1A1A] dark:text-[#E0E0E0] mb-4">
+          <h2 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-text-primary mb-4">
             About{" "}
             <span style={{ color: "#4A90E2", textShadow: "0 0 28px rgba(74,144,226,0.22)" }}>
               Me
@@ -124,9 +124,9 @@ const About = () => {
               viewport={vp}
               className="space-y-4"
             >
-              <p className="text-lg lg:text-xl font-spaceGrotesk text-[#1A1A1A] dark:text-[#E0E0E0] opacity-90 dark:opacity-80 leading-relaxed">
+              <p className="text-lg lg:text-xl font-spaceGrotesk text-text-primary opacity-90 dark:opacity-80 leading-relaxed">
                 Hey there! I&apos;m{" "}
-                <span className="font-bold" style={{ color: "#4A90E2" }}>
+                <span className="font-bold text-accent-primary">
                   Rishabh Jain
                 </span>
                 , a Full Stack Developer specializing in AI-integrated platforms,
@@ -134,7 +134,7 @@ const About = () => {
                 Bombay, SDE Intern at MMMOCL, Ex Joint Tech Head at GDG TSEC, 7× hackathon
                 winner, and GSSoC’26 Contributor.
               </p>
-              <p className="text-lg lg:text-xl font-spaceGrotesk text-[#1A1A1A] dark:text-[#E0E0E0] opacity-90 dark:opacity-80 leading-relaxed">
+              <p className="text-lg lg:text-xl font-spaceGrotesk text-text-primary opacity-90 dark:opacity-80 leading-relaxed">
                 I enjoy collaborating with others, thinking critically, mentoring 200+
                 students, and writing clean, efficient code. When I&apos;m not coding, you&apos;ll find
                 me either on the{" "}
@@ -169,10 +169,10 @@ const About = () => {
                   >
                     <Icon size={17} style={{ color: "#4A90E2" }} />
                   </div>
-                  <p className="text-2xl font-bold text-[#1A1A1A] dark:text-[#E0E0E0] font-spaceGrotesk">
+                  <p className="text-2xl font-bold text-text-primary font-spaceGrotesk">
                     {value}
                   </p>
-                  <p className="text-[10px] font-spaceGrotesk text-[#1A1A1A] dark:text-[#E0E0E0] opacity-90 dark:opacity-55 uppercase tracking-widest">
+                  <p className="text-[10px] font-spaceGrotesk text-text-primary opacity-90 dark:opacity-55 uppercase tracking-widest">
                     {label}
                   </p>
                 </motion.div>
@@ -297,10 +297,10 @@ const About = () => {
                           "rgba(74,144,226,0.14)";
                       }}
                     >
-                      <h3 className="font-semibold text-sm font-spaceGrotesk text-[#1A1A1A] dark:text-[#E0E0E0]">
+                      <h3 className="font-semibold text-sm font-spaceGrotesk text-text-primary">
                         {edu.title}
                       </h3>
-                      <p className="text-xs text-[#1A1A1A] dark:text-[#E0E0E0] opacity-90 dark:opacity-50 mt-1 font-spaceGrotesk leading-snug">
+                      <p className="text-xs text-text-primary opacity-90 dark:opacity-50 mt-1 font-spaceGrotesk leading-snug">
                         {edu.school}
                       </p>
                       <span

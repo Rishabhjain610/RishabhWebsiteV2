@@ -179,7 +179,7 @@ const LandingPage = () => {
   return (
     <section
       id="hero"
-      className="min-h-screen w-full flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-16 px-6 md:px-12 lg:px-20 py-36 bg-[#F4F4F4] dark:bg-[#121212] relative overflow-hidden"
+      className="min-h-screen w-full flex flex-col lg:flex-row items-center justify-center gap-10 lg:gap-16 px-6 md:px-12 lg:px-20 py-36 bg-bg-page relative overflow-hidden"
     >
       {/* bg glows */}
 
@@ -202,7 +202,7 @@ const LandingPage = () => {
         </div>
 
         {/* name */}
-        <h1 className="text-5xl lg:text-6xl font-bold  text-[#2E2E2E] dark:text-[#E0E0E0]">
+        <h1 className="text-5xl lg:text-6xl font-bold text-text-primary">
           Rishabh{" "}
           <span
             style={{
@@ -254,7 +254,7 @@ const LandingPage = () => {
         </div>
 
         {/* bio */}
-        <p className="mx-auto lg:mx-0 max-w-md text-[0.95rem] lg:text-lg  font-spaceGrotesk text-[#2E2E2E] dark:text-[#E0E0E0] opacity-80">
+        <p className="mx-auto lg:mx-0 max-w-md text-[0.95rem] lg:text-lg font-spaceGrotesk text-text-primary opacity-80">
           I'm a Tech enthusiast who builds websites and web applications that
           offer great user experiences. I enjoy writing clean code and solving
           problems creatively.
@@ -360,7 +360,7 @@ const LandingPage = () => {
             >
               <s.icon
                 size={18}
-                className="text-[#2E2E2E] dark:text-[#E0E0E0]"
+                className="text-text-primary"
               />
             </a>
           ))}

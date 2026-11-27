@@ -278,7 +278,7 @@ const Work = () => {
     <section
       id="experience"
       className="w-full px-4 sm:px-6 md:px-12 lg:px-20 py-16 sm:py-24
-                 bg-[#F4F4F4] dark:bg-[#121212]
+                 bg-bg-page
                  transition-colors duration-300 relative overflow-hidden"
     >
       <div className="max-w-6xl mx-auto relative z-10">
@@ -298,7 +298,7 @@ const Work = () => {
             Where I&apos;ve Worked
           </span>
 
-          <h2 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-[#1A1A1A] dark:text-[#E0E0E0] mb-4">
+          <h2 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-text-primary mb-4">
             Work{" "}
             <span
               style={{
@@ -352,7 +352,7 @@ const Work = () => {
                 >
                   {/* ── Timeline dot — hidden on mobile ── */}
                   <div className="hidden sm:flex flex-col items-center flex-shrink-0">
-                    <div className="relative z-10 flex items-center justify-center rounded-lg p-1.5 bg-white dark:bg-[#1a1a1a] border border-[#e0e0e0] dark:border-[#333]">
+                    <div className="relative z-10 flex items-center justify-center rounded-lg p-1.5 bg-bg-surface border border-border-subtle">
                       {exp.iconType === "image" && exp.iconSrc ? (
                         <Image
                           src={exp.iconSrc}
@@ -364,12 +364,12 @@ const Work = () => {
                           unoptimized
                         />
                       ) : (
-                        <Icon size={36} className="text-[#4A90E2]" />
+                        <Icon size={36} className="text-accent-primary" />
                       )}
                       {exp.current && (
                         <span
                           className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full
-                                     border-2 border-[#F4F4F4] dark:border-[#121212]
+                                     border-2 border-bg-page
                                      bg-[#3fb950] animate-pulse"
                         />
                       )}
@@ -403,7 +403,7 @@ const Work = () => {
                       <div className="space-y-1 min-w-0">
                         {/* Mobile: show icon inline */}
                         <div className="flex items-center gap-3">
-                          <div className="sm:hidden flex items-center justify-center flex-shrink-0 rounded-lg p-1 bg-white dark:bg-[#1a1a1a] border border-[#e0e0e0] dark:border-[#333]">
+                          <div className="sm:hidden flex items-center justify-center flex-shrink-0 rounded-lg p-1 bg-bg-surface border border-border-subtle">
                             {exp.iconType === "image" && exp.iconSrc ? (
                               <Image
                                 src={exp.iconSrc}
@@ -415,16 +415,16 @@ const Work = () => {
                                 unoptimized
                               />
                             ) : (
-                              <Icon size={24} className="text-[#4A90E2]" />
+                              <Icon size={24} className="text-accent-primary" />
                             )}
                           </div>
-                          <h3 className="font-bold text-base sm:text-lg font-spaceGrotesk text-[#1A1A1A] dark:text-[#E0E0E0] leading-snug">
+                          <h3 className="font-bold text-base sm:text-lg font-spaceGrotesk text-text-primary leading-snug">
                             {exp.role}
                           </h3>
                         </div>
-                        <p className="text-sm sm:text-[15px] font-spaceGrotesk text-[#3a3a3a] dark:text-[#b0b0b0]">
+                        <p className="text-sm sm:text-[15px] font-spaceGrotesk text-text-secondary">
                           {exp.company}
-                          <span className="text-[#6b6b6b] dark:text-[#777]">
+                          <span className="text-text-muted">
                             {" "}
                             · {exp.location}
                           </span>
@@ -457,7 +457,7 @@ const Work = () => {
                         {exp.duration && (
                           <span
                             className="text-[11px] sm:text-xs font-spaceGrotesk
-                                       text-[#6b6b6b] dark:text-[#666]"
+                                       text-text-muted"
                           >
                             · {exp.duration}
                           </span>
@@ -485,12 +485,12 @@ const Work = () => {
                               className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full mt-[8px] flex-shrink-0"
                               style={{ backgroundColor: accentRgba(0.4) }}
                             />
-                            <span className="text-sm sm:text-[15px] font-spaceGrotesk text-[#3a3a3a] dark:text-[#b0b0b0] leading-relaxed">
+                            <span className="text-sm sm:text-[15px] font-spaceGrotesk text-text-secondary leading-relaxed">
                               {parts.map((part, k) =>
                                 part.startsWith("**") && part.endsWith("**") ? (
                                   <strong
                                     key={k}
-                                    className="font-bold text-[#1A1A1A] dark:text-[#E0E0E0]"
+                                    className="font-bold text-text-primary"
                                   >
                                     {part.slice(2, -2)}
                                   </strong>
