@@ -139,8 +139,12 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Theme Toggle Button with Circular Ripple View Transition */}
-            <ThemeToggle />
+            {/* Theme Toggle Button with Split Reveal Horizontal View Transition */}
+            <ThemeToggle
+              LightTheme="light"
+              animation="splitreveal-horizontal"
+              duration="1s"
+            />
 
             <div className="flex lg:hidden">
               <button
