@@ -119,7 +119,7 @@ export default function SmoothFollower() {
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999] hidden lg:block">
       <div
-        className="absolute rounded-full bg-cursor-color"
+        className="absolute rounded-full bg-cursor-dot"
         style={{
           width: "8px",
           height: "8px",
@@ -130,14 +130,15 @@ export default function SmoothFollower() {
       />
 
       <div
-        className="absolute rounded-full border border-cursor-color"
+        className={`absolute rounded-full border-[2px] border-cursor-ring transition-[width,height,background-color] duration-300 ${
+          isHovering ? "bg-cursor-ring-hover-bg" : "bg-transparent"
+        }`}
         style={{
-          width: isHovering ? "44px" : "28px",
-          height: isHovering ? "44px" : "28px",
+          width: isHovering ? "80px" : "58px",
+          height: isHovering ? "80px" : "58px",
           transform: "translate(-50%, -50%)",
           left: `${renderPos.border.x}px`,
           top: `${renderPos.border.y}px`,
-          transition: "width 0.3s, height 0.3s",
         }}
       />
     </div>
