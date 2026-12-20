@@ -246,13 +246,13 @@ const GitHubHeatmap = ({
 
   if (!contributions || contributions.length === 0) return null;
 
-  // Crisp GitHub green scale matching the reference card
+  // Portfolio #4A90E2 blue contribution scale
   const getLevel = (count: number) => {
-    if (count === 0) return "bg-[#ebedf0] dark:bg-[#e5e7eb]";
-    if (count <= 3) return "bg-[#86efac]";
-    if (count <= 6) return "bg-[#4ade80]";
-    if (count <= 9) return "bg-[#22c55e]";
-    return "bg-[#15803d]";
+    if (count === 0) return "bg-[#ebedf0] dark:bg-white/10";
+    if (count <= 3) return "bg-[#4A90E2]/30 dark:bg-[#4A90E2]/25";
+    if (count <= 6) return "bg-[#4A90E2]/55 dark:bg-[#4A90E2]/50";
+    if (count <= 9) return "bg-[#4A90E2]/80 dark:bg-[#4A90E2]/75";
+    return "bg-[#4A90E2] dark:bg-[#4A90E2]";
   };
 
   // Build the grid (Sunday=0 .. Saturday=6)
@@ -354,43 +354,43 @@ const GitHubHeatmap = ({
           )}
         </AnimatePresence>
 
-        <div className="flex flex-col gap-1.5 min-w-max">
+        <div className="flex flex-col gap-1.5 w-full min-w-[700px]">
           {/* Month Labels */}
           <div className="flex ml-8 relative h-4">
             {monthLabels.map((ml, i) => (
               <span
                 key={i}
                 className="absolute text-[10px] font-spaceGrotesk text-[#6B6B6B] dark:text-[#888] font-medium"
-                style={{ left: `${ml.weekIndex * 14}px` }}
+                style={{ left: `${(ml.weekIndex / weeks.length) * 100}%` }}
               >
                 {ml.name}
               </span>
             ))}
           </div>
 
-          <div className="flex gap-2 items-start">
+          <div className="flex gap-2 items-start w-full">
             {/* Day Labels */}
-            <div className="flex flex-col gap-[3px] w-6">
+            <div className="flex flex-col gap-[3px] w-6 flex-shrink-0">
               {["", "Mon", "", "Wed", "", "Fri", ""].map((day, i) => (
                 <span
                   key={i}
-                  className="text-[9px] h-[11px] flex items-center font-spaceGrotesk text-[#6B6B6B] dark:text-[#888] font-medium"
+                  className="text-[9px] h-[13px] flex items-center font-spaceGrotesk text-[#6B6B6B] dark:text-[#888] font-medium"
                 >
                   {day}
                 </span>
               ))}
             </div>
 
-            {/* Crisp Square Grid */}
-            <div className="flex gap-[3px]">
+            {/* Crisp Square Grid spanning full horizontal width */}
+            <div className="flex-1 flex justify-between gap-[3px]">
               {weeks.map((week, wi) => (
-                <div key={wi} className="flex flex-col gap-[3px]">
+                <div key={wi} className="flex-1 flex flex-col gap-[3px]">
                   {week.map((day, di) => {
                     if (!day) {
                       return (
                         <div
                           key={di}
-                          className="w-[11px] h-[11px] rounded-[2px] opacity-0 pointer-events-none"
+                          className="w-full aspect-square rounded-[2px] opacity-0 pointer-events-none"
                         />
                       );
                     }
@@ -411,7 +411,7 @@ const GitHubHeatmap = ({
                           }
                         }}
                         onMouseLeave={() => setHoveredDay(null)}
-                        className={`w-[11px] h-[11px] rounded-[2px] transition-transform duration-150 ${getLevel(day.count)} ${loading ? "opacity-20 blur-[1px]" : "hover:scale-125 hover:ring-1 hover:ring-white/40"} cursor-pointer relative`}
+                        className={`w-full aspect-square rounded-[2px] transition-transform duration-150 ${getLevel(day.count)} ${loading ? "opacity-20 blur-[1px]" : "hover:scale-125 hover:ring-1 hover:ring-[#4A90E2]/60"} cursor-pointer relative`}
                       />
                     );
                   })}
@@ -671,14 +671,14 @@ const Stats = () => {
           ))}
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <div className="w-full">
           {/* Main Activity Chart */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             whileInView="visible"
             viewport={vp}
-            className="lg:col-span-2 p-6 sm:p-8 rounded-3xl border
+            className="w-full p-6 sm:p-8 rounded-3xl border
                        bg-white dark:bg-transparent backdrop-blur-xl transition-all duration-300"
             style={{ borderColor: accentRgba(0.12) }}
           >
@@ -1045,222 +1045,6 @@ const Stats = () => {
                 <IoLogoGithub size={18} />
                 Verify on GitHub
               </a>
-            </div>
-          </motion.div>
-
-          {/* Code Analytics Column */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={vp}
-            className="p-6 sm:p-8 rounded-3xl border
-                       bg-white dark:bg-transparent backdrop-blur-xl transition-all duration-300 flex flex-col h-full"
-            style={{ borderColor: accentRgba(0.12) }}
-          >
-            <h3 className="text-xl font-bold font-spaceGrotesk text-[#1A1A1A] dark:text-[#E0E0E0] mb-8">
-              Code Analytics
-            </h3>
-
-            <div className="flex-1 flex flex-col gap-8">
-              {/* Activity Trend - Restored Area Chart */}
-              <div>
-                <p className="text-[11px] font-spaceGrotesk text-[#555] dark:text-[#999] uppercase tracking-widest mb-4">
-                  Activity Trend
-                </p>
-                <div className="h-[120px] w-full bg-black/5 dark:bg-white/5 rounded-3xl p-6 border border-[#4A90E2]/10 backdrop-blur-3xl">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart
-                      data={chartData}
-                      margin={{ top: 0, right: 0, left: -20, bottom: 0 }}
-                    >
-                      <defs>
-                        <linearGradient
-                          id="colorPvSide"
-                          x1="0"
-                          y1="0"
-                          x2="0"
-                          y2="1"
-                        >
-                          <stop
-                            offset="5%"
-                            stopColor="#4A90E2"
-                            stopOpacity={0.4}
-                          />
-                          <stop
-                            offset="95%"
-                            stopColor="#4A90E2"
-                            stopOpacity={0}
-                          />
-                        </linearGradient>
-                      </defs>
-                      <CartesianGrid
-                        strokeDasharray="3 3"
-                        vertical={false}
-                        stroke="rgba(128,128,128,0.15)"
-                      />
-                      <XAxis dataKey="name" hide />
-                      <YAxis hide />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: "#000",
-                          border: "none",
-                          borderRadius: "12px",
-                          color: "#fff",
-                          fontSize: "11px",
-                          padding: "8px 12px",
-                        }}
-                        itemStyle={{ color: "#4A90E2" }}
-                      />
-                      <Area
-                        type="monotone"
-                        dataKey="contributions"
-                        stroke="#4A90E2"
-                        strokeWidth={3}
-                        fill="url(#colorPvSide)"
-                        isAnimationActive={false}
-                      />
-                    </AreaChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-
-              {/* Commits (UTC) - Bar Chart */}
-              <div>
-                <p className="text-[11px] font-spaceGrotesk text-[#555] dark:text-[#999] uppercase tracking-widest mb-4">
-                  Commit Hours (UTC)
-                </p>
-                <div className="h-[120px] w-full bg-black/5 dark:bg-white/5 rounded-2xl p-4">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={stats.commitsByHour || []}>
-                      <CartesianGrid
-                        strokeDasharray="3 3"
-                        vertical={false}
-                        stroke="rgba(128,128,128,0.1)"
-                      />
-                      <XAxis
-                        dataKey="hour"
-                        axisLine={false}
-                        tickLine={false}
-                        tick={{ fontSize: 8, fill: "#888" }}
-                        interval={3}
-                      />
-                      <YAxis hide />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: "rgba(0,0,0,0.8)",
-                          border: "none",
-                          borderRadius: "8px",
-                          color: "#fff",
-                          fontSize: "10px",
-                        }}
-                      />
-                      <Bar
-                        dataKey="count"
-                        fill={ACCENT}
-                        radius={[2, 2, 0, 0]}
-                        isAnimationActive={false}
-                      />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-
-              {/* Contribution Breakdown - Radar Chart */}
-              <div className="flex-1 min-h-[220px] flex flex-col">
-                <p className="text-[11px] font-spaceGrotesk text-[#555] dark:text-[#999] uppercase tracking-widest mb-4">
-                  Activity Breakdown
-                </p>
-                <div className="flex-1 w-full bg-black/5 dark:bg-white/5 rounded-3xl p-6 border border-[#4A90E2]/10 backdrop-blur-3xl flex items-center justify-center">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <RadarChart
-                      cx="50%"
-                      cy="50%"
-                      outerRadius="80%"
-                      data={
-                        stats.contributionTypes?.map((t) => ({
-                          name: t.name,
-                          actualValue: t.value,
-                          // Use log scale (+1 to avoid log(0)) to prevent Commits from squashing PRs/Issues
-                          value: Math.log10(t.value + 1),
-                        })) || []
-                      }
-                    >
-                      <PolarGrid stroke="rgba(128,128,128,0.25)" />
-                      <PolarAngleAxis
-                        dataKey="name"
-                        tick={{ fontSize: 9, fill: "#888", fontWeight: 700 }}
-                      />
-                      <Radar
-                        name="Activity"
-                        dataKey="value"
-                        stroke={ACCENT}
-                        fill={ACCENT}
-                        fillOpacity={0.5}
-                        strokeWidth={2}
-                        isAnimationActive={false}
-                      />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: "#000",
-                          border: "none",
-                          borderRadius: "12px",
-                          color: "#fff",
-                          fontSize: "11px",
-                          padding: "8px 12px",
-                        }}
-                        // Display the actual true value instead of the logarithmic scale value
-                        formatter={(_value, _name, props) => [
-                          props.payload.actualValue,
-                          "Total Count",
-                        ]}
-                      />
-                    </RadarChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-
-              {/* Weekly Activity - Bar Chart */}
-              <div className="mt-auto">
-                <p className="text-[11px] font-spaceGrotesk text-[#555] dark:text-[#999] uppercase tracking-widest mb-4">
-                  Weekly Momentum
-                </p>
-                <div className="h-[140px] w-full bg-black/5 dark:bg-white/5 rounded-3xl p-6 border border-[#4A90E2]/10 backdrop-blur-3xl">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart
-                      data={stats.commitsByDay || []}
-                      margin={{ top: 0, right: 0, left: 0, bottom: 0 }}
-                    >
-                      <XAxis
-                        dataKey="name"
-                        axisLine={false}
-                        tickLine={false}
-                        tick={{ fontSize: 9, fill: "#888", fontWeight: 600 }}
-                      />
-                      <YAxis hide />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: "#000",
-                          border: "none",
-                          borderRadius: "12px",
-                          color: "#fff",
-                          fontSize: "11px",
-                          padding: "8px 12px",
-                        }}
-                        itemStyle={{ color: "#4A90E2" }}
-                        formatter={(value) => [`${value} Points`, "Activity"]}
-                      />
-                      <Bar
-                        dataKey="count"
-                        fill={ACCENT}
-                        radius={[4, 4, 4, 4]}
-                        isAnimationActive={false}
-                        barSize={12}
-                      />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
             </div>
           </motion.div>
         </div>
