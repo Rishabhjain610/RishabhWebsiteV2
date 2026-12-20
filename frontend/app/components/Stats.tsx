@@ -228,28 +228,15 @@ const GitHubHeatmap = ({
   year,
   loading,
   contributions,
+  publicRepos,
+  totalContributions,
 }: {
   year: string;
   loading: boolean;
   contributions: { date: string; count: number }[];
+  publicRepos: number;
+  totalContributions: number;
 }) => {
-  if (!contributions || contributions.length === 0) return null;
-
-  // GitHub contribution levels colors (more visible & uniform)
-  const getLevel = (count: number) => {
-    if (count === 0) return "bg-gray-200 dark:bg-white/10";
-    if (count <= 3) return "bg-[#4A90E2]/30 dark:bg-[#4A90E2]/20";
-    if (count <= 6) return "bg-[#4A90E2]/50 dark:bg-[#4A90E2]/40";
-    if (count <= 9) return "bg-[#4A90E2]/80 dark:bg-[#4A90E2]/70";
-    return "bg-[#4A90E2] dark:bg-[#4A90E2]";
-  };
-
-  // Build the grid
-  const weeks: ({ date: string; count: number } | null)[][] = [];
-  let currentWeek: ({ date: string; count: number } | null)[] = Array(7).fill(null);
-  const monthLabels: { name: string; weekIndex: number }[] = [];
-  let lastMonth = -1;
-
   const [hoveredDay, setHoveredDay] = useState<{
     date: string;
     count: number;
@@ -257,33 +244,49 @@ const GitHubHeatmap = ({
     y: number;
   } | null>(null);
 
+  if (!contributions || contributions.length === 0) return null;
+
+  // Crisp GitHub green scale matching the reference card
+  const getLevel = (count: number) => {
+    if (count === 0) return "bg-[#ebedf0] dark:bg-[#e5e7eb]";
+    if (count <= 3) return "bg-[#86efac]";
+    if (count <= 6) return "bg-[#4ade80]";
+    if (count <= 9) return "bg-[#22c55e]";
+    return "bg-[#15803d]";
+  };
+
+  // Build the grid (Sunday=0 .. Saturday=6)
+  const weeks: ({ date: string; count: number } | null)[][] = [];
+  let currentWeek: ({ date: string; count: number } | null)[] = Array(7).fill(null);
+  const monthLabels: { name: string; weekIndex: number }[] = [];
+  let lastMonth = -1;
+
   contributions.forEach((day) => {
     const date = new Date(day.date);
-    const dayOfWeek = date.getUTCDay(); // 0 is Sunday, 6 is Saturday
-    
+    const dayOfWeek = date.getUTCDay();
+
     currentWeek[dayOfWeek] = day;
-    
-    // If it is Saturday (6), we push the week and start a new one
+
     if (dayOfWeek === 6) {
       weeks.push(currentWeek);
       currentWeek = Array(7).fill(null);
     }
   });
-  
-  if (currentWeek.some(d => d !== null)) {
+
+  if (currentWeek.some((d) => d !== null)) {
     weeks.push(currentWeek);
   }
 
   // Generate month labels aligned with columns
   weeks.forEach((week, weekIndex) => {
-    const firstDay = week.find(d => d !== null);
+    const firstDay = week.find((d) => d !== null);
     if (firstDay) {
       const date = new Date(firstDay.date);
       const month = date.getUTCMonth();
       if (month !== lastMonth) {
         monthLabels.push({
           name: date.toLocaleString("default", { month: "short", timeZone: "UTC" }),
-          weekIndex: weekIndex,
+          weekIndex,
         });
         lastMonth = month;
       }
@@ -291,23 +294,34 @@ const GitHubHeatmap = ({
   });
 
   return (
-    <div className="w-full mt-4 bg-black/5 dark:bg-white/5 rounded-2xl p-6 border border-black/5 dark:border-white/5">
-      <div className="flex justify-between items-center mb-6">
-        <span className="text-[10px] font-bold font-spaceGrotesk text-[#555] dark:text-[#999] uppercase tracking-widest">
-          {year} Activity Timeline
-        </span>
-        <div className="flex items-center gap-1.5">
-          <span className="text-[8px] text-gray-400">Less</span>
-          {[0, 2, 5, 8, 12].map((c, i) => (
-            <div
-              key={c}
-              className={`w-2.5 h-2.5 rounded-full ${getLevel(c)} border border-white/5`}
-            />
-          ))}
-          <span className="text-[8px] text-gray-400">More</span>
+    <div className="w-full mt-5 bg-white dark:bg-[#161616] rounded-2xl p-5 sm:p-6 border border-black/10 dark:border-white/10 shadow-sm">
+      {/* Top Header: Avatar/Icon + Handle + View Profile */}
+      <div className="flex items-center justify-between gap-4 mb-6">
+        <div className="flex items-center gap-3">
+          <div className="w-9 h-9 rounded-lg bg-black/5 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 flex items-center justify-center text-[#1A1A1A] dark:text-[#E0E0E0]">
+            <IoLogoGithub size={18} />
+          </div>
+          <div>
+            <p className="text-sm font-semibold font-spaceGrotesk text-[#1A1A1A] dark:text-[#E0E0E0] leading-tight">
+              @{GITHUB_USERNAME}
+            </p>
+            <p className="text-xs font-spaceGrotesk text-[#6B6B6B] dark:text-[#888]">
+              {totalContributions.toLocaleString()} contributions in {year}
+            </p>
+          </div>
         </div>
+
+        <a
+          href={`https://github.com/${GITHUB_USERNAME}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs font-spaceGrotesk font-medium text-[#555] dark:text-[#999] hover:text-[#1A1A1A] dark:hover:text-white transition-colors inline-flex items-center gap-1"
+        >
+          View profile <span aria-hidden="true">↗</span>
+        </a>
       </div>
 
+      {/* Heatmap Scroll Container */}
       <div className="w-full overflow-x-auto scrollbar-hide pb-2 relative">
         <AnimatePresence>
           {hoveredDay && (
@@ -340,43 +354,43 @@ const GitHubHeatmap = ({
           )}
         </AnimatePresence>
 
-        <div className="flex flex-col gap-2 min-w-max">
+        <div className="flex flex-col gap-1.5 min-w-max">
           {/* Month Labels */}
-          <div className="flex gap-1 ml-4 relative h-4">
+          <div className="flex ml-8 relative h-4">
             {monthLabels.map((ml, i) => (
               <span
                 key={i}
-                className="absolute text-[9px] font-spaceGrotesk text-gray-400 font-medium"
-                style={{ left: `${ml.weekIndex * 15}px`, opacity: 0.8 }}
+                className="absolute text-[10px] font-spaceGrotesk text-[#6B6B6B] dark:text-[#888] font-medium"
+                style={{ left: `${ml.weekIndex * 14}px` }}
               >
                 {ml.name}
               </span>
             ))}
           </div>
 
-          <div className="flex gap-2 items-start mt-2">
+          <div className="flex gap-2 items-start">
             {/* Day Labels */}
-            <div className="flex flex-col gap-1.5 mt-[2px]">
+            <div className="flex flex-col gap-[3px] w-6">
               {["", "Mon", "", "Wed", "", "Fri", ""].map((day, i) => (
                 <span
                   key={i}
-                  className="text-[8px] h-2.5 flex items-center font-spaceGrotesk text-gray-400 w-6 font-medium"
+                  className="text-[9px] h-[11px] flex items-center font-spaceGrotesk text-[#6B6B6B] dark:text-[#888] font-medium"
                 >
                   {day}
                 </span>
               ))}
             </div>
 
-            {/* Grid */}
-            <div className="flex gap-1.5 ml-1">
+            {/* Crisp Square Grid */}
+            <div className="flex gap-[3px]">
               {weeks.map((week, wi) => (
-                <div key={wi} className="flex flex-col gap-1.5">
+                <div key={wi} className="flex flex-col gap-[3px]">
                   {week.map((day, di) => {
                     if (!day) {
                       return (
                         <div
                           key={di}
-                          className="w-2.5 h-2.5 rounded-full opacity-0 pointer-events-none"
+                          className="w-[11px] h-[11px] rounded-[2px] opacity-0 pointer-events-none"
                         />
                       );
                     }
@@ -386,7 +400,7 @@ const GitHubHeatmap = ({
                         onMouseEnter={(e) => {
                           const rect = e.currentTarget.getBoundingClientRect();
                           const parentRect =
-                            e.currentTarget.parentElement?.parentElement?.parentElement?.parentElement?.getBoundingClientRect();
+                            e.currentTarget.parentElement?.parentElement?.parentElement?.parentElement?.parentElement?.getBoundingClientRect();
                           if (parentRect) {
                             setHoveredDay({
                               date: day.date,
@@ -397,7 +411,7 @@ const GitHubHeatmap = ({
                           }
                         }}
                         onMouseLeave={() => setHoveredDay(null)}
-                        className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${getLevel(day.count)} ${loading ? "opacity-20 blur-[1px]" : "opacity-90 hover:opacity-100 hover:scale-110"} border border-white/5 cursor-pointer shadow-sm relative`}
+                        className={`w-[11px] h-[11px] rounded-[2px] transition-transform duration-150 ${getLevel(day.count)} ${loading ? "opacity-20 blur-[1px]" : "hover:scale-125 hover:ring-1 hover:ring-white/40"} cursor-pointer relative`}
                       />
                     );
                   })}
@@ -405,6 +419,34 @@ const GitHubHeatmap = ({
               ))}
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Bottom 3-Column Summary Row */}
+      <div className="mt-5 pt-4 border-t border-black/10 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <p className="text-[10px] font-spaceGrotesk uppercase tracking-widest text-[#6B6B6B] dark:text-[#777] mb-1">
+            Interests
+          </p>
+          <p className="text-xs sm:text-sm font-spaceGrotesk font-medium text-[#1A1A1A] dark:text-[#E0E0E0]">
+            LLMs · Agentic AI · Systems
+          </p>
+        </div>
+        <div>
+          <p className="text-[10px] font-spaceGrotesk uppercase tracking-widest text-[#6B6B6B] dark:text-[#777] mb-1">
+            Public Repos
+          </p>
+          <p className="text-xs sm:text-sm font-spaceGrotesk font-medium text-[#1A1A1A] dark:text-[#E0E0E0]">
+            {publicRepos}
+          </p>
+        </div>
+        <div>
+          <p className="text-[10px] font-spaceGrotesk uppercase tracking-widest text-[#6B6B6B] dark:text-[#777] mb-1">
+            Currently Exploring
+          </p>
+          <p className="text-xs sm:text-sm font-spaceGrotesk font-medium text-[#1A1A1A] dark:text-[#E0E0E0]">
+            Adversarial ML & Multi-Agent AI
+          </p>
         </div>
       </div>
     </div>
@@ -838,6 +880,8 @@ const Stats = () => {
                   year={selectedYear}
                   loading={stats.loading}
                   contributions={stats.dailyContributions ?? []}
+                  publicRepos={stats.publicRepos}
+                  totalContributions={stats.totalContributions}
                 />
               </div>
 

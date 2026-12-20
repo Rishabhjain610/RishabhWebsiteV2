@@ -48,11 +48,11 @@ const projects: Project[] = [
       "Ollama",
     ],
     features: [
-      "Calibrated XGBoost model trained on 6.36M PaySim transactions achieving 0.9996 Test ROC-AUC, 99.76% Fraud Recall (1,639/1,643 caught), and 99.9781% Test Accuracy with top-3 SHAP risk drivers",
+      "Calibrated XGBoost model trained on 6.36M PaySim transactions (GPU cuda:0) achieving 0.9996 Test ROC-AUC, 0.9776 PR-AUC, 99.76% Fraud Recall (1,639/1,643 caught), 85.63% Precision, and 99.9781% Accuracy on 1.27M holdout rows with top-3 SHAP risk drivers",
       "Multi-Factor AML Rule Engine in Neon PostgreSQL: FATF Blacklist/Greylist screening, 24h near-₹50k structuring detection, 24h high-velocity burst, income-to-volume mismatch, and mule/KYC tier checks",
-      "4-Stage Hybrid Policy RAG over RBI KYC & PMLA PDFs (PyMuPDF + Qdrant bge-m3 dense + BM25Okapi sparse + RRF + CrossEncoder reranking), achieving 100.0% Recall@5, 0.981 MRR, 1.000 Context Recall, and 0.895 Answer Relevancy",
+      "4-Stage Hybrid Policy RAG over RBI KYC & PMLA PDFs (PyMuPDF + Qdrant bge-m3 dense + BM25Okapi sparse + RRF + CrossEncoder reranking), achieving 100.0% Recall@5, 93.0% Precision@5, 0.981 MRR, 0.979 NDCG@5, 1.000 Context Recall, and 0.895 Answer Relevancy",
       "3-Node LangGraph Compliance Agent (gather → draft_sar → fact_check) generating strict Pydantic SARReports with [Document | Section] citations and self-correcting verification loops (0.891 Faithfulness, 0.850 Answer Correctness)",
-      "React 19 Compliance Workstation with analyst sign-in, batch CSV scoring, Policy Assistant chatbot, X-day manual ledger check, HITL ESCALATED/DISMISSED audit trail, and pdfmake A4 SAR PDF export",
+      "React 19 Compliance Workstation & FastAPI backend with analyst sign-in, batch CSV scoring, Policy Assistant chatbot, X-day manual ledger check, HITL ESCALATED/DISMISSED AuditLog, and pdfmake A4 SAR PDF export",
     ],
     videoUrl:
       "https://res.cloudinary.com/dlmzjcc0o/video/upload/v1796752499/Untitled_design_hwhoiu.mp4",

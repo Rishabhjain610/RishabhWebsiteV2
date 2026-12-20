@@ -228,6 +228,10 @@ const personJsonLd = {
     "FastAPI",
     "Tailwind CSS",
     "Docker",
+    "CI/CD",
+    "Prometheus",
+    "Grafana",
+    "XGBoost",
     "Git",
   ],
   alumniOf: {
